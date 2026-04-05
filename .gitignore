@@ -13,3 +13,5 @@ uv.lock
 
 *.c
 *.so
+
+.idea
