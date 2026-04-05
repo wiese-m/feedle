@@ -1,0 +1,14 @@
+[project]
+name = "feedle"
+version = "0.1.0"
+description = "Feedle"
+readme = "README.md"
+authors = [
+    { name = "Marek Wiese", email = "wiese.marek@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
