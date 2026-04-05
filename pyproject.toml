@@ -8,9 +8,16 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "cysimdjson>=23.8",
     "picows>=1.18.0",
 ]
 
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=61", "Cython", "picows", "cysimdjson"]
 build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = [
+    "cython>=3.2.4",
+    "setuptools>=82.0.1",
+]
