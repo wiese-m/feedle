@@ -7,7 +7,9 @@ authors = [
     { name = "Marek Wiese", email = "wiese.marek@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "picows>=1.18.0",
+]
 
 [build-system]
 requires = ["setuptools>=61"]
