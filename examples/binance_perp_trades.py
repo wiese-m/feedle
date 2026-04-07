@@ -24,6 +24,7 @@ async def fetch_active_symbols() -> list[str]:
 
 def callback(trade: Trade) -> None:
     print(trade.to_string())
+    # print(trade.ts_parsed - trade.ts_recv)
 
 
 async def main() -> None:
