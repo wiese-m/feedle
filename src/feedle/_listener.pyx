@@ -2,7 +2,10 @@ from cysimdjson import JSONParser
 from picows.picows cimport WSListener, WSTransport, WSFrame
 from libc.stdint cimport int64_t
 
-from feedle._trade cimport Trade
+from feedle.model._trade cimport Trade
+from feedle.parser._base cimport Parser
+
+from feedle.parser._binance cimport BinanceParser
 
 cdef extern from "time.h":
     int CLOCK_REALTIME
@@ -19,14 +22,16 @@ cdef inline int64_t now_nanos() noexcept:
 cdef class ClientListener(WSListener):
     cdef:
         object _callback
-        object _parser
+        Parser _parser
+
+    def __cinit__(self):
+        self._parser = BinanceParser("binance-perp", JSONParser())
 
     def __init__(self, callback):
         self._callback = callback
-        self._parser = JSONParser()
 
     cpdef on_ws_frame(self, WSTransport transport, WSFrame frame):
         cdef int64_t ts_recv = now_nanos()
-        json_obj = self._parser.parse(frame.get_payload_as_bytes())
-        cdef Trade trade = Trade.from_json("binance-perp", ts_recv, json_obj)
+        cdef Trade trade = self._parser.parse_trade(ts_recv, frame.get_payload_as_bytes())
+        trade.ts_parsed = now_nanos()
         self._callback(trade)

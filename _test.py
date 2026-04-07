@@ -1,9 +1,25 @@
 import asyncio
 
-from feedle._listener import ClientListener
+import aiohttp
+from feedle.model._trade import Trade
+
 from picows import ws_connect
 
-from feedle._trade import Trade
+from feedle._listener import ClientListener
+
+
+async def fetch_active_symbols() -> list[str]:
+    url = "https://fapi.binance.com/fapi/v1/exchangeInfo"
+    async with aiohttp.ClientSession() as session:
+        async with session.get(url) as response:
+            response.raise_for_status()
+            data = await response.json()
+    symbols = [
+        s["symbol"].lower()
+        for s in data["symbols"]
+        if s["contractType"] == "PERPETUAL" and s["status"] == "TRADING"
+    ]
+    return symbols
 
 
 def callback(trade: Trade) -> None:
@@ -11,9 +27,13 @@ def callback(trade: Trade) -> None:
 
 
 async def main() -> None:
+    symbols = await fetch_active_symbols()
+    symbols = symbols[:400]
+    streams = "/".join(f"{symbol.lower()}@trade" for symbol in symbols)
+    url = f"wss://fstream.binance.com/stream?streams={streams}"
     transport, listener = await ws_connect(
         lambda: ClientListener(callback),
-        "wss://fstream.binance.com/stream?streams=btcusdt@trade",
+        url,
     )
     await transport.wait_disconnected()
     print("Connection closed.")

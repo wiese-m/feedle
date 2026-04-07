@@ -3,8 +3,16 @@ from setuptools import Extension, setup
 
 extensions = [
     Extension(
-        name="feedle._trade",
-        sources=["src/feedle/_trade.pyx"],
+        name="feedle.model._trade",
+        sources=["src/feedle/model/_trade.pyx"],
+    ),
+    Extension(
+        name="feedle.parser._base",
+        sources=["src/feedle/parser/_base.pyx"],
+    ),
+    Extension(
+        name="feedle.parser._binance",
+        sources=["src/feedle/parser/_binance.pyx"],
     ),
     Extension(
         name="feedle._listener",

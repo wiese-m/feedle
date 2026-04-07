@@ -12,6 +12,7 @@ wheels/
 uv.lock
 
 *.c
+*.cpp
 *.so
 
 .idea

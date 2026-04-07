@@ -11,7 +11,6 @@ cdef class Trade:
         readonly str id
         readonly int64_t ts_execution
         readonly int64_t ts_event
+        public int64_t ts_parsed
 
-    @staticmethod
-    cdef Trade from_json(str exchange, int64_t ts_recv, object json_obj)
     cpdef str to_string(self)

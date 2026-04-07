@@ -8,5 +8,6 @@ class Trade:
     id: str
     ts_execution: int
     ts_event: int
+    ts_parsed: int
 
     def to_string(self) -> str: ...
