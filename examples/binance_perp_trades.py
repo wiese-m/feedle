@@ -1,11 +1,9 @@
 import asyncio
 
 import aiohttp
+from feedle._listener import BinanceListener
 from feedle.model._trade import Trade
-
 from picows import ws_connect
-
-from feedle._listener import ClientListener
 
 
 async def fetch_active_symbols() -> list[str]:
@@ -33,7 +31,7 @@ async def main() -> None:
     streams = "/".join(f"{symbol.lower()}@trade" for symbol in symbols)
     url = f"wss://fstream.binance.com/stream?streams={streams}"
     transport, listener = await ws_connect(
-        lambda: ClientListener(callback),
+        lambda: BinanceListener("binance-perp", callback),
         url,
     )
     await transport.wait_disconnected()

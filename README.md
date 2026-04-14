@@ -17,30 +17,7 @@ uv pip install -e .
 
 ## Usage
 
-```python
-import asyncio
-
-from feedle._listener import ClientListener
-from picows import ws_connect
-
-
-def callback(trade):
-    print(trade.to_string())
-
-
-async def main():
-    url = "wss://fstream.binance.com/stream?streams=btcusdt@trade"
-    transport, listener = await ws_connect(
-        lambda: ClientListener(callback),
-        url,
-    )
-    await transport.wait_disconnected()
-
-
-asyncio.run(main())
-```
-
-See [examples/](examples/) for more.
+See [examples/](examples/).
 
 ```shell
 uv run -m examples.binance_perp_trades
